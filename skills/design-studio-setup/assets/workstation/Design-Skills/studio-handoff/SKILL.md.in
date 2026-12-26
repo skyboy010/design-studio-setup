@@ -1,0 +1,19 @@
+---
+name: studio-handoff
+description: 串联本机 SketchUp、Blender、3ds Max 和 AE 的跨软件项目，检查几何单位、渲染通道、色彩、帧序列和交付清单。
+---
+
+# 跨软件设计交付
+
+## 先选数据源
+一个环节只有一个尺寸主版本。若需求可用箱体表达，使用 studio/hosts/sketchup/example.json 的结构。将获批清单放 library/scripts 后先跑 sketchup，再用 studio/prepare_pair.py 从该 JSON 生成同名配套 Blender 任务并复核，最后跑 blender。它只是共用尺寸清单，不解析任意 SKP，不承诺转换材质树。保留两份工程和输入哈希；调整尺寸只改主清单并递增版本。
+如需平面 DWG，按相同基准面把构件投影为 rect，原点加宽深得到右上角，图层按用途分组；用 $studio-autocad 验证，不宣称从任意三维工程无损转换。
+
+## 通用移交
+- 建模：先用 1000 mm 参考立方体比较包围盒、轴向、旋转、原点和法线。复制上游源工程再导出；按下游需求选 FBX、Alembic、USD 或图像序列，小样先行，不假定相机、材质和约束能无损往返。记录实例是否展开、单位倍率与外链纹理。
+- 动画：锁定镜头号、帧率（分数保留分数）、起始帧、总帧、手柄帧和镜头安全区。抽检第一个、转折和最后一个有效帧，先比对相机视野、焦距、遮挡与运动模糊，再决定整片渲染。
+- 后期：保留源渲染；EXR 写明工作空间、位深、直通或预乘、曝光和显示变换。确认所需 beauty、Z、遮罩和运动矢量通道，下游先做 3 帧小样复核。已套显示变换的 PNG 不当线性底片导入。音频另记采样率和起点。
+- 依据 library/handoff/manifest.example.json 新建独立交付清单。列出源工程、交换文件、贴图许可、丢失依赖、版本、预览和验收结果。目标宿主未成功导入时只报告“已导出待接收”。
+
+## 本机入口
+根目录是 @@ROOT@@。使用 design_studio 的 studio_status 确认路径。新任务在 library/scripts 下写独立版本的 UTF-8 文件（英文数字、下划线或短横线文件名）。检查内容和授权后 inspect_script(host,name) → run_batch(host,name,sha256)，host 为 blender、max、sketchup、autocad 或 ae。仅执行审阅过的本地代码；不要改动既有工程和安全偏好。MCP 未加载可在同等授权下用 deploy/Studio.ps1 的 Status、Inspect、Run 动作。实际产物和 receipt.json 在 work/<host>/<job>。先小样再全量，超时先核对原作业，不重复提交。

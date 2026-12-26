@@ -1,0 +1,51 @@
+{
+  "project": "Pavilion",
+  "shot": "SH010",
+  "version": "v001",
+  "source": "",
+  "source_sha256": "",
+  "native_files": [],
+  "exchange_files": [],
+  "unit": "mm",
+  "up_axis": "Z",
+  "origin_mm": [
+    0,
+    0,
+    0
+  ],
+  "reference_mm": 1000,
+  "frame_rate": {
+    "numerator": 24,
+    "denominator": 1
+  },
+  "frames_inclusive": [
+    1,
+    96
+  ],
+  "handles": [
+    0,
+    0
+  ],
+  "pixels": [
+    1920,
+    1080
+  ],
+  "color": {
+    "working": "",
+    "view": "",
+    "alpha": "",
+    "bit_depth": null
+  },
+  "audio": {
+    "sample_rate": null,
+    "offset_frames": 0
+  },
+  "assets": [],
+  "checks": {
+    "scale": false,
+    "frames": false,
+    "color": false,
+    "recipient_open": false
+  },
+  "notes": "Template only; replace all example values before delivery."
+}

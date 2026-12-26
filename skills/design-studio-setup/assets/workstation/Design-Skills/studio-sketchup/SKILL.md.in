@@ -1,0 +1,16 @@
+---
+name: studio-sketchup
+description: 在本机 SketchUp 做建筑体块、室内规划、展厅或展台方案，输出毫米制可编辑 SKP 与组件尺寸清单。
+---
+
+# SketchUp 空间规划
+
+## 空间逻辑
+标出场地坐标、开口方向、柱位、净高和不可占用区。先划观众入口、展示、洽谈、储藏与检修路线，核对计入墙厚后的通道；给出实际余量，不把方案草图描述为合规施工图。先提交低成本体块，定稿再细化连接件。
+## 默认离线做法
+查看 studio/hosts/sketchup/example.json。使用严格 JSON：{"units":"mm","boxes":[{"name":"FL-01 地台","origin":[0,0,0],"size":[6000,4000,120],"color":"#EADCC9"}]}。只允许这些键，单位 mm；origin 是最小角点，不是中心。X、Y 水平，Z 向上；size 三项均至少 1，单次 1–2000 件。名称唯一，材质按色值复用。墙体围门洞应拆成两侧和门楣，避免实体重叠。由程序写入并重开核对分组、面、边和单位。
+## 交付边界
+离线示例是独立命名组，并非共享定义的动态组件。输出 design.skp、轴测示意 preview.svg 和作为尺寸清单的原始 JSON。需要曲面、真实组件联动、场景页或标注时，明确说明 JSON 的限制；Ruby 启动路径须在用户本机单独验收，不自行启用实时扩展。若仅需精细效果图，用 $studio-handoff 的同步脚本从同一份参数生成 Blender 工程，不声称完整转换 SKP。
+
+## 本机入口
+根目录是 @@ROOT@@。使用 design_studio 的 studio_status 确认路径。新任务在 library/scripts 下写独立版本的 UTF-8 文件（英文数字、下划线或短横线文件名）。检查内容和授权后 inspect_script(host,name) → run_batch(host,name,sha256)，host 为 blender、max、sketchup、autocad 或 ae。仅执行审阅过的本地代码；不要改动既有工程和安全偏好。MCP 未加载可在同等授权下用 deploy/Studio.ps1 的 Status、Inspect、Run 动作。实际产物和 receipt.json 在 work/<host>/<job>。先小样再全量，超时先核对原作业，不重复提交。

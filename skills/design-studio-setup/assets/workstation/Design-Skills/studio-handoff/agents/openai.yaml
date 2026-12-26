@@ -1,0 +1,4 @@
+interface:
+  display_name: "跨软件设计交付"
+  short_description: "串联本机 SketchUp、Blender、3ds Max 和 AE 的跨软件项目，检查几何单位、渲染通道、色彩、帧序列和交"
+  default_prompt: "用 $studio-handoff 用同一份展台尺寸生成 SketchUp 模型和 Blender 效果图，检查比例并移交后期。"

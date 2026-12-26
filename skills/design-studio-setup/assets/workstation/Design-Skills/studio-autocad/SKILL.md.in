@@ -1,0 +1,15 @@
+---
+name: studio-autocad
+description: 用本机 AutoCAD Core Console 生成、校验毫米制 DWG 平面布局，适合展台、室内、建筑体块与设备定位，保留图层和可编辑图元。
+---
+
+# AutoCAD 平面制图
+使用 design_studio 的 studio_status 读取工作站根目录与程序状态，host=autocad。使用本机已授权的 accoreconsole.exe 和可信空白公制 DWT 的副本，绝不绑定已打开的桌面图纸。未找到模板时请用户指明，不能拿正在编辑的 DWG 代替。
+## 输入
+在 library/scripts 中用英文版本名新建 UTF-8 JSON，例如 plan_v001.json：
+```json
+{"units":"mm","entities":[["WALL","rect",0,0,6000,4000],["ACCESS","line",0,0,1200,0],["POST","circle",1500,2000,200]]}
+```
+每行顺序是图层名、类型和数值。图层名首字符为大写字母，仅大写字母数字及下划线、短横线，最多 31 字符；会自动增加 DS_ 前缀。rect 为最小角和最大角；line 为起终点；circle 为圆心与半径。1–2000 个图元，仅支持二维。先复核基点、坐标方向、净尺寸、墙厚、洞口与分层，不声称是完整施工图。若需编辑旧 DWG、完整标注或块属性，先说明当前接口的限制。
+## 执行和验收
+确认图纸意图后调用 inspect_script(host,name) 再按返回摘要 run_batch(host,name,sha256)，新作业保存 plan.dwg 和示意 preview.svg。脚本不接收任意命令。用第二个 Core Console 进程按句柄逐项检查图层、类型、尺寸和单位；必须取得成功回执。失败先查 draw.log 和 reopen.log。示意图不是 CAD 打印预览。跨软件复用同一份尺寸，交换毫米和米时先查 1000 mm 标尺。

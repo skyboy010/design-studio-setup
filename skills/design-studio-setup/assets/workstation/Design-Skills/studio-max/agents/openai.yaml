@@ -1,0 +1,4 @@
+interface:
+  display_name: "3ds Max 建筑表现"
+  short_description: "使用本机 3ds Max 制作室内模型和建筑效果图，处理真实尺度、可编辑修改器、V-Ray 或 Corona 灯光与材质。"
+  default_prompt: "用 $studio-max 为 6 米展厅建立可改的分层模型，检查 Corona 材质并交一张小样。"

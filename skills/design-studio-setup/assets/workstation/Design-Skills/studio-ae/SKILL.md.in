@@ -1,0 +1,18 @@
+---
+name: studio-ae
+description: 为本机 After Effects 设计 MG、科技视觉、品牌标志演绎、宣传片包装、影视后期与异形大屏合成。
+---
+
+# AE 动效与影视包装
+
+## 制作前
+先读 studio/hosts/ae/NOTES.md。自动入口要求 AE 已退出；先确认旧请求已结束，不关闭用户窗口。优先用 AfterFX.com 和临时 JSX，使用现有权限。run_example(host="ae") 会保存并重开 14 层 ORBIT 样片，检查 25 fps、4 秒和预览。若用户自定义脚本基于样例修改，移除末尾 STUDIO_VERIFY_ORBIT = true;，避免套用样片专属断言。不要改变脚本安全设置或接管用户现有项目。只交付 JSX 时不要启动 AE；不能把脚本或模拟预览说成 AEP。
+## 画面与时间
+- 新建 MASTER 和分镜预合成，使用项目目标帧率及像素长宽比，接收素材逐项核对 interpret footage、时间码、色域及 alpha。空白工程用 ExtendScript ES3 与属性 matchName；文字、矢量和控制层可编辑。内容/颜色/动效控制分开，整理素材文件夹，关键节点加标记。
+- 品牌：用用户提供的原版标志，保持比例、留白和末帧识别时长；没有标志先用明确命名的占位层。MG 用一条运动主线和层级错峰，检查缓动、跟随与遮罩露边。科技感从数据与网格出发，不堆随机 HUD。
+- 宣传片：先建立镜头号、片头、角标、字幕条、转场、片尾模板；安全区按投放规范。异形 LED 先索要总像素图、屏缝、转角、帧率、分区和同步要求，按 1:1 像素做网格与跨屏标尺，未确认前只做比例样片。
+## 交付
+脚本仅填充新工程，不调用 project.save、quit 或清空项目。适配器完成后保存 project.aep；按需用 saveFrameToPng 输出 preview.png，素材依赖保留原始路径清单。用实际回执、文件头与关键帧小样验收，最终合成前查缺帧、字体替代、超白、黑边、色偏与音画同步。
+
+## 本机入口
+根目录是 @@ROOT@@。使用 design_studio 的 studio_status 确认路径。新任务在 library/scripts 下写独立版本的 UTF-8 文件（英文数字、下划线或短横线文件名）。检查内容和授权后 inspect_script(host,name) → run_batch(host,name,sha256)，host 为 blender、max、sketchup、autocad 或 ae。仅执行审阅过的本地代码；不要改动既有工程和安全偏好。MCP 未加载可在同等授权下用 deploy/Studio.ps1 的 Status、Inspect、Run 动作。实际产物和 receipt.json 在 work/<host>/<job>。先小样再全量，超时先核对原作业，不重复提交。

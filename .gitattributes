@@ -1,0 +1,13 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.zip binary
+*.skp binary
+*.blend binary
+*.max binary
+*.dwg binary
+*.aep binary
+*.dwt binary
+*.dll binary
+*.exe binary

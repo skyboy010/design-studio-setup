@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blender 建模与镜头"
+  short_description: "在本机 Blender 制作可编辑模型、产品展示动画、建筑或程序化场景，完成材质灯光设计和电影感运镜。"
+  default_prompt: "用 $studio-blender 做一个带 4 秒环绕镜头和材质预览的可编辑产品展示场景。"

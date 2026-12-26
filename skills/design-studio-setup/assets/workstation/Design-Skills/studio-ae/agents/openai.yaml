@@ -1,0 +1,4 @@
+interface:
+  display_name: "AE 动效与影视包装"
+  short_description: "为本机 After Effects 2024 设计 MG、科技视觉、品牌标志演绎、宣传片包装、影视后期与异形大屏合成。"
+  default_prompt: "用 $studio-ae 创建 4 秒可编辑的品牌片头，保留标题控制层并检查安全区。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "设计工作站部署"
+  short_description: "为 Windows 配置本地设计 MCP（Codex/通用 JSON）、六个技能和原生工程验收"
+  default_prompt: "用 $design-studio-setup 检查本机设计软件，配置可用的本地批处理连接并逐项验收。"

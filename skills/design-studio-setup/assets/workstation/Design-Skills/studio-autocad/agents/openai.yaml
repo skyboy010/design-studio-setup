@@ -1,0 +1,4 @@
+interface:
+  display_name: "AutoCAD 平面制图"
+  short_description: "生成按图层组织的可编辑毫米制平面图并逐项回读核对原生 DWG"
+  default_prompt: "用 $studio-autocad 为 6 米乘 4 米展台生成包含接待区和展示台的可编辑平面图。"

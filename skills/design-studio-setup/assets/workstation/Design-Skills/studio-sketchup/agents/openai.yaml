@@ -1,0 +1,4 @@
+interface:
+  display_name: "SketchUp 空间规划"
+  short_description: "在本机 SketchUp 2024 做建筑体块、室内规划、展厅或展台方案，输出毫米制可编辑 SKP 与组件尺寸清单。"
+  default_prompt: "用 $studio-sketchup 用毫米规划一个 6 米乘 4 米的双开口展台并输出可编辑模型。"
